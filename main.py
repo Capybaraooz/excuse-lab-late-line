@@ -1,25 +1,24 @@
-"""One-line entry: the funniest excuse for being late to work.
-
-The program writes a single line (at most 160 characters)
-to /output/entry.txt, as the competition gate requires.
-"""
+#!/usr/bin/env python3
+"""ExcuseLab — one funny late-to-work excuse, written to /output/entry.txt."""
 
 import os
 
 LINE = (
-    "ExcuseLab turns 'sorry I'm late' into a polished alibi in one tap: "
-    "today my alarm, maps and calendar apps conspired before coffee."
+    "Late again? ExcuseLab turns a snoozed alarm, unionized traffic "
+    "and a key-stealing goat into a boss-ready alibi in one tap — copy, send, sip coffee."
 )
 
 
-def main():
-    assert 1 <= len(LINE) <= 160, len(LINE)
-    assert "\n" not in LINE
+def main() -> None:
+    assert "\n" not in LINE, "entry must be a single line"
+    assert len(LINE) <= 160, f"entry is {len(LINE)} chars, limit is 160"
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    os.chmod("/output/entry.txt", 0o644)
+    path = "/output/entry.txt"
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+    os.chmod(path, 0o644)
     print(LINE)
+    print(f"({len(LINE)} characters, written to {path})")
 
 
 if __name__ == "__main__":
